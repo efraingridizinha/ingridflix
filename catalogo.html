@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo · IngridFlix 💜</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .billboard { position: relative; height: 72vh; min-height: 460px; display: flex; align-items: flex-end; padding: 0 4vw 9vh; overflow: hidden; }
+  .billboard .bg { position: absolute; inset: 0; background-size: cover; background-position: center 30%; }
+  .billboard::after { content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(14,9,18,.95) 0%, rgba(14,9,18,.3) 60%, transparent), linear-gradient(to top, var(--bg), transparent 45%); }
+  .billboard .info { position: relative; z-index: 2; max-width: 560px; }
+  .billboard h2 { font: 700 clamp(2.4rem, 5vw, 4.2rem)/1 'Cormorant Garamond', serif; margin-bottom: 14px; }
+  .billboard p { color: #e4d6ef; line-height: 1.6; margin-bottom: 22px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+
+  .rows { position: relative; z-index: 3; margin-top: -6vh; padding-bottom: 60px; }
+  .row { margin: 0 0 34px; }
+  .row h3 { padding: 0 4vw; margin-bottom: 10px; font-weight: 600; font-size: 1.25rem; }
+  .row h3::after { content: ' ›'; color: var(--pink); }
+  .track { display: flex; gap: 10px; overflow-x: auto; padding: 14px 4vw 24px; scroll-behavior: smooth; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .card {
+    flex: 0 0 auto; width: 200px; aspect-ratio: 2/3; border-radius: 8px; overflow: hidden; position: relative; cursor: pointer;
+    background: var(--bg2); transition: transform .3s, box-shadow .3s;
+  }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .t { position: absolute; inset: auto 0 0 0; padding: 30px 12px 12px; font-weight: 600; font-size: .9rem;
+             background: linear-gradient(transparent, rgba(14,9,18,.95)); }
+  .card::before { content: 'N'; position: absolute; top: 8px; left: 10px; font-weight: 800; color: var(--pink-2); z-index: 2; text-shadow: 0 2px 6px #000; }
+  .card:hover { transform: scale(1.08); z-index: 5; box-shadow: 0 0 0 2px var(--lilac), 0 18px 40px rgba(155,107,255,.45); }
+
+  .empty { text-align: center; color: var(--muted); padding: 120px 20px; }
+
+  .modal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(5, 2, 8, .8); backdrop-filter: blur(6px); padding: 20px; }
+  .modal.open { display: grid; animation: fade .25s; }
+  @keyframes fade { from { opacity: 0; } }
+  .sheet { width: min(860px, 100%); max-height: 92vh; overflow: auto; background: var(--bg2); border-radius: 14px; box-shadow: 0 30px 100px rgba(155,107,255,.35); position: relative; }
+  .sheet .pic { position: relative; }
+  .sheet .pic img { width: 100%; max-height: 62vh; object-fit: contain; display: block; background: #000; }
+  .sheet .pic::after { content: ''; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(transparent, var(--bg2)); }
+  .sheet .body { padding: 8px 40px 40px; }
+  .sheet h2 { font: 700 2.4rem 'Cormorant Garamond', serif; margin-bottom: 8px; }
+  .sheet .meta { color: #9bffb5; font-weight: 600; font-size: .9rem; margin-bottom: 18px; }
+  .sheet .meta span { color: var(--muted); font-weight: 400; margin-left: 10px; }
+  .sheet .text { white-space: pre-line; line-height: 1.85; color: #eadff3; font-size: 1.05rem; }
+  .close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+           background: rgba(14,9,18,.8); color: #fff; font-size: 1.3rem; }
+  @media (max-width: 600px) {
+    .card { width: 130px; }
+    .billboard { height: 64vh; padding-bottom: 8vh; }
+    .row h3 { font-size: 1.05rem; }
+    .modal { padding: 0; place-items: end center; }
+    .sheet { max-height: 100vh; height: 100%; border-radius: 0; }
+    .sheet .pic img { max-height: 58vh; }
+    .sheet .body { padding: 6px 22px 40px; }
+    .sheet h2 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <a class="brand" href="index.html">IngridFlix</a>
+  <nav><a href="index.html">Início</a><a class="active" href="catalogo.html">Catálogo</a></nav>
+</header>
+
+<section class="billboard" id="billboard" style="display:none">
+  <div class="bg" id="bbBg"></div>
+  <div class="info">
+    <h2 id="bbTitle"></h2>
+    <p id="bbText"></p>
+    <button class="btn" id="bbBtn">▶ Ver agora</button>
+  </div>
+</section>
+
+<main class="rows" id="rows"></main>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <button class="close" id="close">✕</button>
+    <div class="pic"><img id="mImg" alt=""></div>
+    <div class="body">
+      <h2 id="mTitle"></h2>
+      <div class="meta">100% relevante <span id="mSection"></span></div>
+      <div class="text" id="mText"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function openItem(item, section) {
+    $('mImg').src = item.photo; $('mTitle').textContent = item.title || '';
+    $('mSection').textContent = section; $('mText').textContent = item.text || '';
+    $('modal').classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeModal() { $('modal').classList.remove('open'); document.body.style.overflow = ''; }
+  $('close').onclick = closeModal;
+  $('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+  document.addEventListener('keydown', e => e.key === 'Escape' && closeModal());
+  addEventListener('scroll', () => $('topbar').classList.toggle('solid', scrollY > 40));
+
+  fetch('data/content.json', { cache: 'no-store' }).then(r => r.json()).then(data => {
+    const sections = (data.sections || []).filter(s => s.items && s.items.length);
+    if (!sections.length) { $('rows').innerHTML = '<p class="empty">Nenhuma foto ainda. Adicione pelo painel admin 💜</p>'; return; }
+
+    const all = sections.flatMap(s => s.items.map(i => [i, s.name]));
+    const [feat, featSec] = all[Math.floor(Math.random() * all.length)];
+    $('billboard').style.display = '';
+    $('bbBg').style.backgroundImage = `url('${feat.photo}')`;
+    $('bbTitle').textContent = feat.title; $('bbText').textContent = feat.text;
+    $('bbBtn').onclick = () => openItem(feat, featSec);
+
+    $('rows').innerHTML = sections.map((s, si) => `
+      <section class="row"><h3>${esc(s.name)}</h3>
+        <div class="track">${s.items.map((it, ii) => `
+          <div class="card" data-s="${si}" data-i="${ii}">
+            <img loading="lazy" src="${esc(it.photo)}" alt="${esc(it.title)}">
+            <div class="t">${esc(it.title)}</div>
+          </div>`).join('')}
+        </div></section>`).join('');
+    document.querySelectorAll('.card').forEach(c => c.onclick = () => {
+      const s = sections[c.dataset.s]; openItem(s.items[c.dataset.i], s.name);
+    });
+  }).catch(() => { $('rows').innerHTML = '<p class="empty">Não consegui carregar o catálogo. Rode com <code>python3 server.py</code>.</p>'; });
+</script>
+</body>
+</html>

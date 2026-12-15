@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600;800&family=Great+Vibes&display=swap');
+
+:root {
+  --bg: #0e0912;
+  --bg2: #1a1020;
+  --lilac: #c8a2ff;
+  --lilac-2: #9b6bff;
+  --pink: #ff7eb6;
+  --pink-2: #ff4f9a;
+  --text: #f6eefb;
+  --muted: #b9a6c9;
+  --grad: linear-gradient(120deg, var(--lilac) 0%, var(--pink) 100%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text); font-family: 'Poppins', system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+
+.brand {
+  font-family: 'Poppins', sans-serif; font-weight: 800; letter-spacing: .06em;
+  font-size: 1.9rem; text-transform: uppercase;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(255, 126, 182, .35));
+}
+
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 4vw;
+  background: linear-gradient(to bottom, rgba(14, 9, 18, .9), transparent);
+  transition: background .3s;
+}
+.topbar.solid { background: rgba(14, 9, 18, .96); }
+.topbar nav a { margin-left: 22px; color: var(--muted); font-size: .92rem; transition: color .2s; }
+.topbar nav a:hover, .topbar nav a.active { color: var(--text); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+  border: 0; border-radius: 6px; padding: 12px 26px;
+  font: 600 1rem 'Poppins', sans-serif; color: #1a0f20;
+  background: var(--grad); box-shadow: 0 8px 30px rgba(255, 79, 154, .35);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255, 79, 154, .5); }
+.btn.ghost { background: rgba(200, 162, 255, .15); color: var(--text); box-shadow: none; border: 1px solid rgba(200, 162, 255, .35); }
+.btn.small { padding: 8px 14px; font-size: .85rem; }
+.btn.danger { background: #3a1626; color: #ffb3cf; box-shadow: none; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .topbar { padding: 14px 5vw; }
+  .brand { font-size: 1.3rem; }
+  .topbar nav { display: flex; gap: 14px; }
+  .topbar nav a { margin-left: 0; font-size: .82rem; }
+  .btn { padding: 11px 20px; }
+}
